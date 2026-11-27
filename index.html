@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIEXIANDE app suites</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090807;
+      color: #faf8f5;
+      overflow-x: hidden;
+    }
+    body {
+      overflow-x: hidden;
+      background-color: #090807;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .parallax-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .parallax-glass-card {
+      background: linear-gradient(145deg, rgba(20, 18, 16, 0.78), rgba(11, 10, 9, 0.62));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 28px 80px -24px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-[#090807] text-[#faf8f5] antialiased selection:bg-amber-300 selection:text-[#090807]">
+  <!-- Top Floating Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 rounded-2xl bg-[#12100e]/80 backdrop-blur-xl border border-white/10 shadow-2xl pointer-events-auto">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          type="button"
+          id="brandHomeBtn"
+          class="flex items-center gap-2.5 text-left group cursor-pointer min-w-0"
+        >
+          <span class="w-8 h-8 rounded-xl bg-amber-300 text-[#090807] font-mono font-bold text-xs flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            LX
+          </span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="brandLabel" class="font-bold text-sm sm:text-base tracking-tight text-white truncate">
+                LIEXIANDE app suites
+              </span>
+              <span
+                id="appCountBadge"
+                class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-amber-200 border border-white/10"
+              >
+                4
+              </span>
+            </div>
+            <p class="hidden sm:block text-[11px] text-stone-400 truncate">
+              Full-Page Parallax Launcher &amp; Admin Manager
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="clientNavControls" class="hidden sm:flex items-center gap-1 mr-1">
+          <button
+            type="button"
+            id="prevAppBtn"
+            title="Aplikasi sebelumnya"
+            class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-stone-200 text-xs font-mono transition cursor-pointer"
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            id="nextAppBtn"
+            title="Aplikasi berikutnya"
+            class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-stone-200 text-xs font-mono transition cursor-pointer"
+          >
+            ↓
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="switchViewBtn"
+          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#faf8f5] text-[#090807] hover:bg-amber-200 transition cursor-pointer shadow-md"
+        >
+          <span id="switchViewText">Admin Panel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Client Full-Page Parallax Stage -->
+  <main id="parallaxStage" class="w-full"></main>
+
+  <!-- Right Vertical Section Indicator -->
+  <nav
+    id="sectionIndicators"
+    aria-label="Navigasi aplikasi"
+    class="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-2.5 p-2 rounded-full bg-black/45 backdrop-blur-md border border-white/10"
+  ></nav>
+
+  <!-- Admin Panel Workspace -->
+  <section id="adminWorkspace" class="hidden min-h-screen w-full px-4 sm:px-8 pt-24 pb-16 parallax-grid-bg">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="rounded-3xl bg-[#141210]/95 border border-white/10 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xl">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-300/25 text-amber-200 font-mono text-[11px]">
+            ADMIN WORKSPACE
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Kelola Daftar &amp; Urutan Aplikasi
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-400">
+            Tambah aplikasi baru, atur urutan tampil di Client Page, ubah tema parallax, atau backup konfigurasi JSON.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="goClientBtn"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#faf8f5] text-[#0b0a09] hover:bg-stone-200 transition cursor-pointer"
+          >
+            Lihat Client Page
+          </button>
+          <button
+            type="button"
+            id="togglePasswordModalBtn"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-stone-200 border border-white/10 transition cursor-pointer"
+          >
+            Ganti Password
+          </button>
+          <button
+            type="button"
+            id="openUsersModalBtn"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-stone-200 border border-white/10 transition cursor-pointer"
+          >
+            Kelola User
+          </button>
+          <button
+            type="button"
+            id="lockAdminBtn"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-400/10 hover:bg-amber-400/20 text-amber-200 border border-amber-300/25 transition cursor-pointer"
+          >
+            Kunci Admin
+          </button>
+          <button
+            type="button"
+            id="resetDefaultBtn"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-stone-300 hover:text-white border border-white/10 transition cursor-pointer"
+          >
+            Reset Bawaan
+          </button>
+        </div>
+      </div>
+
+      <!-- Catatan Keamanan Sisi Klien -->
+      <div class="rounded-2xl bg-amber-400/[0.06] border border-amber-300/20 px-4 sm:px-5 py-3.5 text-xs text-stone-300 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p>
+          <span class="font-semibold text-amber-200">Catatan keamanan:</span>
+          Proteksi password pada file HTML tunggal berbasis browser cocok untuk mencegah akses tidak sengaja atau memisahkan tampilan di perangkat bersama. Untuk keamanan ketat di situs publik, gunakan autentikasi sisi server atau proteksi hosting.
+        </p>
+        <span id="sessionModeBadge" class="shrink-0 self-start sm:self-center px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-stone-300">
+          Sesi: Tab Aktif
+        </span>
+      </div>
+
+      <!-- Grid Utama Admin: Form Tambah/Edit + Daftar Aplikasi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 rounded-3xl bg-[#141210]/95 border border-white/10 p-5 sm:p-6 shadow-xl">
+          <h2 id="formHeading" class="text-lg font-bold text-white mb-4">
+            Tambah Aplikasi Baru
+          </h2>
+
+          <form id="appForm" class="space-y-4">
+            <input type="hidden" id="editingAppId" value="" />
+
+            <div>
+              <label for="appTitle" class="block text-xs font-medium text-stone-300 mb-1.5">
+                Judul Aplikasi *
+              </label>
+              <input
+                type="text"
+                id="appTitle"
+                placeholder="Contoh: SLIDESHOW, STORIES, INVOICE, COVER HERO"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a09] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white"
+              />
+            </div>
+
+            <div>
+              <label for="appBadge" class="block text-xs font-medium text-stone-300 mb-1.5">
+                Label Kategori / Badge
+              </label>
+              <input
+                type="text"
+                id="appBadge"
+                placeholder="Contoh: Presentation, Finance Tool, Landing UI"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a09] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white"
+              />
+            </div>
+
+            <div>
+              <label for="appUrl" class="block text-xs font-medium text-stone-300 mb-1.5">
+                URL Tujuan Aplikasi
+              </label>
+              <input
+                type="url"
+                id="appUrl"
+                placeholder="https://domain-kamu.com/nama-app"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a09] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white font-mono"
+              />
+            </div>
+
+            <div>
+              <label for="appImage" class="block text-xs font-medium text-stone-300 mb-1.5">
+                URL Gambar Latar Parallax (Opsional)
+              </label>
+              <input
+                type="url"
+                id="appImage"
+                placeholder="https://images.unsplash.com/..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a09] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white font-mono"
+              />
+            </div>
+
+            <div>
+              <label for="appSubtitle" class="block text-xs font-medium text-stone-300 mb-1.5">
+                Deskripsi Singkat *
+              </label>
+              <textarea
+                id="appSubtitle"
+                rows="3"
+                placeholder="Jelaskan fungsi utama aplikasi ini..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a09] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white"
+              ></textarea>
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-stone-300 mb-2">
+                Tema Warna Parallax
+              </span>
+              <div id="themePicker" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <label class="flex items-center gap-2.5 text-xs sm:text-sm text-stone-200 cursor-pointer pt-1">
+              <input
+                type="checkbox"
+                id="appVisible"
+                checked
+                class="w-4 h-4 rounded accent-amber-300 cursor-pointer"
+              />
+              <span>Tampilkan di Client Page</span>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <button
+                type="submit"
+                id="submitAppBtn"
+                class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#faf8f5] text-[#090807] hover:bg-amber-200 transition cursor-pointer"
+              >
+                Simpan Aplikasi
+              </button>
+              <button
+                type="button"
+                id="cancelEditBtn"
+                class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10 transition cursor-pointer"
+              >
+                Batal
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 rounded-3xl bg-[#141210]/95 border border-white/10 p-5 sm:p-6 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+            <div>
+              <h2 class="text-lg font-bold text-white">Daftar Aplikasi Terdaftar</h2>
+              <p class="text-xs text-stone-400">Gunakan tombol ↑ / ↓ untuk mengatur urutan section di Client Page.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                id="adminListCount"
+                class="font-mono text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-stone-300"
+              >
+                4 Item
+              </span>
+              <button
+                type="button"
+                id="syncAppsScriptBtn"
+                class="px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-300/30 transition cursor-pointer"
+              >
+                Sync Apps Script
+              </button>
+              <button
+                type="button"
+                id="exportJsonBtn"
+                class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-stone-200 border border-white/10 transition cursor-pointer"
+              >
+                Export JSON
+              </button>
+              <label
+                for="importJsonInput"
+                class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-stone-200 border border-white/10 transition cursor-pointer"
+              >
+                Import JSON
+              </label>
+              <input
+                type="file"
+                id="importJsonInput"
+                accept="application/json,.json"
+                class="hidden"
+              />
+            </div>
+          </div>
+
+          <!-- Pengaturan Endpoint Google Apps Script Opsional -->
+          <div class="rounded-2xl bg-[#0b0a09]/95 border border-white/10 p-3.5 sm:p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="appsScriptUrlInput" class="text-xs font-semibold text-amber-200">
+                Google Apps Script Web App URL (Opsional — Penyimpanan Terpusat)
+              </label>
+              <span id="appsScriptStatusBadge" class="font-mono text-[11px] text-stone-400">
+                Mode Lokal (localStorage)
+              </span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="url"
+                id="appsScriptUrlInput"
+                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                class="flex-1 px-3 py-2 rounded-xl bg-[#141210] border border-white/10 focus:border-amber-300/60 focus:outline-none text-xs text-white font-mono"
+              />
+              <button
+                type="button"
+                id="saveAppsScriptUrlBtn"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#faf8f5] text-[#090807] hover:bg-amber-200 transition cursor-pointer shrink-0"
+              >
+                Simpan URL
+              </button>
+              <button
+                type="button"
+                id="pullAppsScriptBtn"
+                class="px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-stone-200 border border-white/10 transition cursor-pointer shrink-0"
+              >
+                Muat dari Script
+              </button>
+            </div>
+          </div>
+
+          <div id="adminAppsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Password / Passcode Admin (Unlock & Ganti Password) -->
+  <div
+    id="authModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-md rounded-3xl bg-[#141210] border border-white/15 p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <h3 id="authModalTitle" class="text-lg font-semibold text-white">Autentikasi Admin Panel</h3>
+        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25 font-mono">
+          SHA-256
+        </span>
+      </div>
+      <p id="authModalDesc" class="text-xs sm:text-sm text-stone-400 mb-4 leading-relaxed">
+        Masukkan password atau passcode admin untuk membuka workspace pengelolaan aplikasi.
+      </p>
+
+      <form id="authForm" class="space-y-4">
+        <div id="currentPasswordGroup" class="hidden">
+          <label for="currentPasswordInput" class="block text-xs font-medium text-stone-300 mb-1.5">
+            Password Saat Ini *
+          </label>
+          <input
+            type="password"
+            id="currentPasswordInput"
+            autocomplete="current-password"
+            placeholder="Masukkan password saat ini..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a09] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white font-mono"
+          />
+        </div>
+
+        <div>
+          <label id="primaryPasswordLabel" for="primaryPasswordInput" class="block text-xs font-medium text-stone-300 mb-1.5">
+            Password / Passcode Admin *
+          </label>
+          <input
+            type="password"
+            id="primaryPasswordInput"
+            autocomplete="off"
+            placeholder="Masukkan password atau passcode..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a09] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white font-mono"
+          />
+        </div>
+
+        <div id="confirmPasswordGroup" class="hidden">
+          <label for="confirmPasswordInput" class="block text-xs font-medium text-stone-300 mb-1.5">
+            Konfirmasi Password Baru *
+          </label>
+          <input
+            type="password"
+            id="confirmPasswordInput"
+            autocomplete="new-password"
+            placeholder="Ulangi password baru..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a09] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white font-mono"
+          />
+        </div>
+
+        <div id="sessionPersistenceGroup" class="pt-1 border-t border-white/10">
+          <label class="block text-xs font-medium text-stone-300 mb-1.5">
+            Durasi Sesi Terbuka
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              id="sessionTabBtn"
+              class="px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer text-left"
+            >
+              <div class="font-semibold">Sesi Tab Ini</div>
+              <div class="text-[10px] opacity-75">Terkunci saat tab ditutup</div>
+            </button>
+            <button
+              type="button"
+              id="sessionBrowserBtn"
+              class="px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer text-left"
+            >
+              <div class="font-semibold">Ingat Browser</div>
+              <div class="text-[10px] opacity-75">Tetap terbuka hingga dikunci</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="cancelAuthBtn"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10 transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="submitAuthBtn"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#faf8f5] text-[#0b0a09] hover:bg-stone-200 transition cursor-pointer"
+          >
+            Masuk Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah & Kelola User Admin -->
+  <div
+    id="usersModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-lg rounded-3xl bg-[#141210] border border-white/15 p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-semibold text-white">Tambah &amp; Kelola User Admin</h3>
+          <p class="text-xs sm:text-sm text-stone-400 mt-0.5 leading-relaxed">
+            Tambahkan akun user baru beserta password (hash SHA-256) untuk mengakses Admin Panel.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="closeUsersModalBtn"
+          class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10 transition cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+
+      <form id="addUserForm" class="space-y-3.5 rounded-2xl bg-[#0b0a09]/90 border border-white/10 p-4">
+        <div class="text-xs font-semibold text-amber-200">Tambah User Baru</div>
+
+        <div>
+          <label for="newUsernameInput" class="block text-xs font-medium text-stone-300 mb-1">
+            Username *
+          </label>
+          <input
+            type="text"
+            id="newUsernameInput"
+            autocomplete="off"
+            placeholder="Contoh: editor_lxd"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#141210] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white font-mono"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newUserPasswordInput" class="block text-xs font-medium text-stone-300 mb-1">
+              Password User *
+            </label>
+            <input
+              type="password"
+              id="newUserPasswordInput"
+              autocomplete="new-password"
+              placeholder="Minimal 4 karakter..."
+              class="w-full px-3.5 py-2 rounded-xl bg-[#141210] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white font-mono"
+            />
+          </div>
+          <div>
+            <label for="newUserRoleSelect" class="block text-xs font-medium text-stone-300 mb-1">
+              Role
+            </label>
+            <select
+              id="newUserRoleSelect"
+              class="w-full px-3.5 py-2 rounded-xl bg-[#141210] border border-white/10 focus:border-amber-300/60 focus:outline-none text-sm text-white"
+            >
+              <option value="Admin">Admin</option>
+              <option value="Editor">Editor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#faf8f5] text-[#0b0a09] hover:bg-amber-200 transition cursor-pointer"
+          >
+            + Tambah User
+          </button>
+        </div>
+      </form>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-stone-300">Daftar User Terdaftar</span>
+          <span id="usersCountBadge" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-stone-300 border border-white/10">
+            1 User
+          </span>
+        </div>
+        <div id="adminUsersList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Custom -->
+  <div
+    id="confirmDialog"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-md rounded-3xl bg-[#141210] border border-white/15 p-6 shadow-2xl">
+      <h3 id="confirmTitle" class="text-lg font-semibold text-white mb-2">Konfirmasi</h3>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-stone-300 mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button
+          type="button"
+          id="confirmCancelBtn"
+          class="px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10 transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirmOkBtn"
+          class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-[#0b0a09] hover:bg-amber-300 transition cursor-pointer"
+        >
+          Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-[60] hidden max-w-sm rounded-2xl bg-[#141210]/95 border border-amber-300/35 px-4 py-3 text-xs sm:text-sm text-stone-100 shadow-2xl backdrop-blur-md"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'app_suite_client_admin_v2';
+    const AUTH_HASH_STORAGE_KEY = 'app_suite_admin_auth_hash_v1';
+    const ADMIN_USERS_STORAGE_KEY = 'app_suite_admin_users_v1';
+    const ACTIVE_USER_STORAGE_KEY = 'app_suite_active_admin_user_v1';
+    const SESSION_STORAGE_KEY = 'app_suite_admin_unlocked_session_v1';
+    const PERSIST_UNLOCK_STORAGE_KEY = 'app_suite_admin_unlocked_persist_v1';
+    const SESSION_PREF_STORAGE_KEY = 'app_suite_admin_session_pref_v1';
+    const APPS_SCRIPT_URL_STORAGE_KEY = 'liexiende_apps_script_url_v1';
+    const DEFAULT_PASSCODE = 'lxd2026';
+
+    // Opsional: isi URL /exec Apps Script kamu di sini agar otomatis terhubung di subdomain/GitHub
+    const DEFAULT_APPS_SCRIPT_URL = (window.APP_SUITES_CONFIG && window.APP_SUITES_CONFIG.gasExecUrl) || '';
+
+    const PARALLAX_THEMES = [
+      {
+        id: 'obsidian-gold',
+        name: 'Obsidian Gold',
+        gradient: 'from-amber-500/20 via-stone-900/70 to-[#0b0a09]',
+        orbA: 'rgba(245, 158, 11, 0.24)',
+        orbB: 'rgba(180, 83, 9, 0.16)',
+        accentText: 'text-amber-300',
+        accentBorder: 'border-amber-300/30',
+        accentBadge: 'bg-amber-400/15 text-amber-200 border-amber-300/25'
+      },
+      {
+        id: 'emerald-noir',
+        name: 'Emerald Noir',
+        gradient: 'from-emerald-500/20 via-stone-900/70 to-[#0b0a09]',
+        orbA: 'rgba(16, 185, 129, 0.22)',
+        orbB: 'rgba(6, 95, 70, 0.18)',
+        accentText: 'text-emerald-300',
+        accentBorder: 'border-emerald-300/30',
+        accentBadge: 'bg-emerald-400/15 text-emerald-200 border-emerald-300/25'
+      },
+      {
+        id: 'cobalt-slate',
+        name: 'Cobalt Slate',
+        gradient: 'from-sky-500/20 via-stone-900/70 to-[#0b0a09]',
+        orbA: 'rgba(56, 189, 248, 0.22)',
+        orbB: 'rgba(30, 64, 175, 0.18)',
+        accentText: 'text-sky-300',
+        accentBorder: 'border-sky-300/30',
+        accentBadge: 'bg-sky-400/15 text-sky-200 border-sky-300/25'
+      },
+      {
+        id: 'crimson-velvet',
+        name: 'Crimson Velvet',
+        gradient: 'from-rose-500/20 via-stone-900/70 to-[#0b0a09]',
+        orbA: 'rgba(244, 63, 94, 0.22)',
+        orbB: 'rgba(136, 19, 55, 0.18)',
+        accentText: 'text-rose-300',
+        accentBorder: 'border-rose-300/30',
+        accentBadge: 'bg-rose-400/15 text-rose-200 border-rose-300/25'
+      }
+    ];
+
+    const DEFAULT_APPS = [
+      {
+        id: 'app-slideshow',
+        title: 'SLIDESHOW',
+        subtitle: 'Presentasi visual interaktif dengan transisi halus dan kontrol penuh.',
+        badge: 'Presentation',
+        url: 'https://example.com/slideshow',
+        imageUrl: '',
+        themeId: 'obsidian-gold',
+        visible: true
+      },
+      {
+        id: 'app-stories',
+        title: 'STORIES',
+        subtitle: 'Cerita visual berurutan dengan tata letak modern untuk berbagai kampanye.',
+        badge: 'Narrative',
+        url: 'https://example.com/stories',
+        imageUrl: '',
+        themeId: 'emerald-noir',
+        visible: true
+      },
+      {
+        id: 'app-invoice',
+        title: 'INVOICE',
+        subtitle: 'Generator tagihan dan dokumen transaksi cepat dengan format rapi.',
+        badge: 'Finance Tool',
+        url: 'https://example.com/invoice',
+        imageUrl: '',
+        themeId: 'cobalt-slate',
+        visible: true
+      },
+      {
+        id: 'app-cover-hero',
+        title: 'COVER HERO',
+        subtitle: 'Halaman sampul hero dinamis dengan tipografi kuat dan efek kedalaman.',
+        badge: 'Landing UI',
+        url: 'https://example.com/cover-hero',
+        imageUrl: '',
+        themeId: 'crimson-velvet',
+        visible: true
+      }
+    ];
+
+    let apps = [];
+    let adminUsers = [];
+    let activeAdminUsername = 'admin';
+    let currentView = 'client';
+    let isAdminAuthenticated = false;
+    let authModalMode = 'unlock';
+    let sessionPersistencePref = 'tab';
+    let selectedThemeId = PARALLAX_THEMES[0].id;
+    let activeSectionIndex = 0;
+    let pointerOffset = { x: 0, y: 0 };
+    let pendingConfirmCallback = null;
+
+    function getEl(id) {
+      return document.getElementById(id);
+    }
+
+    function setVisibility(el, hidden) {
+      if (!el || !el.classList) return;
+      el.classList.toggle('hidden', Boolean(hidden));
+    }
+
+    const stageEl = getEl('parallaxStage');
+    const adminWorkspaceEl = getEl('adminWorkspace');
+    const indicatorsEl = getEl('sectionIndicators');
+    const clientNavControlsEl = getEl('clientNavControls');
+    const brandLabelEl = getEl('brandLabel');
+    const appCountBadgeEl = getEl('appCountBadge');
+    const switchViewBtn = getEl('switchViewBtn');
+    const switchViewTextEl = getEl('switchViewText');
+    const goClientBtn = getEl('goClientBtn');
+    const togglePasswordModalBtn = getEl('togglePasswordModalBtn');
+    const openUsersModalBtn = getEl('openUsersModalBtn');
+    const lockAdminBtn = getEl('lockAdminBtn');
+    const sessionModeBadgeEl = getEl('sessionModeBadge');
+    const adminListCountEl = getEl('adminListCount');
+    const adminAppsListEl = getEl('adminAppsList');
+    const themePickerEl = getEl('themePicker');
+    const appFormEl = getEl('appForm');
+    const formHeadingEl = getEl('formHeading');
+    const editingAppIdInputEl = getEl('editingAppId');
+    const appTitleInputEl = getEl('appTitle');
+    const appBadgeInputEl = getEl('appBadge');
+    const appUrlInputEl = getEl('appUrl');
+    const appImageInputEl = getEl('appImage');
+    const appSubtitleInputEl = getEl('appSubtitle');
+    const appVisibleInputEl = getEl('appVisible');
+    const submitAppBtn = getEl('submitAppBtn');
+    const cancelEditBtn = getEl('cancelEditBtn');
+    const exportJsonBtn = getEl('exportJsonBtn');
+    const importJsonInputEl = getEl('importJsonInput');
+    const appsScriptUrlInputEl = getEl('appsScriptUrlInput');
+    const saveAppsScriptUrlBtn = getEl('saveAppsScriptUrlBtn');
+    const pullAppsScriptBtn = getEl('pullAppsScriptBtn');
+    const syncAppsScriptBtn = getEl('syncAppsScriptBtn');
+    const appsScriptStatusBadgeEl = getEl('appsScriptStatusBadge');
+    const resetDefaultBtn = getEl('resetDefaultBtn');
+    const prevAppBtn = getEl('prevAppBtn');
+    const nextAppBtn = getEl('nextAppBtn');
+    const brandHomeBtn = getEl('brandHomeBtn');
+
+    const authModalEl = getEl('authModal');
+    const authModalTitleEl = getEl('authModalTitle');
+    const authModalDescEl = getEl('authModalDesc');
+    const authFormEl = getEl('authForm');
+    const currentPasswordGroupEl = getEl('currentPasswordGroup');
+    const currentPasswordInputEl = getEl('currentPasswordInput');
+    const primaryPasswordLabelEl = getEl('primaryPasswordLabel');
+    const primaryPasswordInputEl = getEl('primaryPasswordInput');
+    const confirmPasswordGroupEl = getEl('confirmPasswordGroup');
+    const confirmPasswordInputEl = getEl('confirmPasswordInput');
+    const sessionTabBtn = getEl('sessionTabBtn');
+    const sessionBrowserBtn = getEl('sessionBrowserBtn');
+    const cancelAuthBtn = getEl('cancelAuthBtn');
+    const submitAuthBtn = getEl('submitAuthBtn');
+
+    const usersModalEl = getEl('usersModal');
+    const closeUsersModalBtn = getEl('closeUsersModalBtn');
+    const addUserFormEl = getEl('addUserForm');
+    const newUsernameInputEl = getEl('newUsernameInput');
+    const newUserPasswordInputEl = getEl('newUserPasswordInput');
+    const newUserRoleSelectEl = getEl('newUserRoleSelect');
+    const usersCountBadgeEl = getEl('usersCountBadge');
+    const adminUsersListEl = getEl('adminUsersList');
+
+    const confirmDialogEl = getEl('confirmDialog');
+    const confirmTitleEl = getEl('confirmTitle');
+    const confirmMessageEl = getEl('confirmMessage');
+    const confirmCancelBtn = getEl('confirmCancelBtn');
+    const confirmOkBtn = getEl('confirmOkBtn');
+
+    const toastBannerEl = getEl('toastBanner');
+    const toastMessageEl = getEl('toastMessage');
+    let toastTimeoutId = null;
+
+    function showToast(message) {
+      const text = String(message || '').trim();
+      if (!text) return;
+      if (!toastBannerEl || !toastMessageEl) return;
+      toastMessageEl.textContent = text;
+      toastBannerEl.classList.remove('hidden');
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toastBannerEl.classList.add('hidden');
+        toastTimeoutId = null;
+      }, 3200);
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      if (!confirmDialogEl || !confirmTitleEl || !confirmMessageEl) {
+        if (typeof onConfirm === 'function') onConfirm();
+        return;
+      }
+      confirmTitleEl.textContent = title || 'Konfirmasi';
+      confirmMessageEl.textContent = message || 'Apakah Anda yakin?';
+      pendingConfirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
+      confirmDialogEl.classList.remove('hidden');
+      confirmDialogEl.classList.add('flex');
+      setTimeout(() => {
+        if (confirmOkBtn) confirmOkBtn.focus();
+      }, 30);
+    }
+
+    function closeConfirm() {
+      if (!confirmDialogEl) return;
+      confirmDialogEl.classList.add('hidden');
+      confirmDialogEl.classList.remove('flex');
+      pendingConfirmCallback = null;
+    }
+
+    function normalizeAppItem(item, index = 0) {
+      const src = item && typeof item === 'object' ? item : {};
+      const title = String(src.title || `APP ${index + 1}`).trim() || `APP ${index + 1}`;
+      const badge = String(src.badge || 'Web App').trim() || 'Web App';
+      const subtitle =
+        String(src.subtitle || 'Aplikasi dalam koleksi LIEXIANDE app suites.').trim() ||
+        'Aplikasi dalam koleksi LIEXIANDE app suites.';
+      const url = String(src.url || '').trim();
+      const imageUrl = String(src.imageUrl || '').trim();
+      const validTheme = PARALLAX_THEMES.some((t) => t.id === src.themeId)
+        ? src.themeId
+        : PARALLAX_THEMES[index % PARALLAX_THEMES.length].id;
+      const visible =
+        src.visible === false || String(src.visible).toLowerCase() === 'false' ? false : true;
+      const id = String(src.id || `app-${index + 1}-${Date.now()}`).trim();
+      return { id, title, badge, subtitle, url, imageUrl, themeId: validTheme, visible };
+    }
+
+    function loadApps() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            apps = parsed.map((item, idx) => normalizeAppItem(item, idx));
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Gagal memuat data aplikasi dari localStorage:', err);
+      }
+      apps = DEFAULT_APPS.map((item, idx) => normalizeAppItem(item, idx));
+    }
+
+    async function hashPasswordSha256(plainText) {
+      const normalized = String(plainText);
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+        const encoded = new TextEncoder().encode(`app_suite_salt::${normalized}`);
+        const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      let h1 = 0x811c9dc5;
+      const salted = `app_suite_salt::${normalized}`;
+      for (let i = 0; i < salted.length; i++) {
+        h1 ^= salted.charCodeAt(i);
+        h1 = Math.imul(h1, 0x01000193);
+      }
+      return `fb_${(h1 >>> 0).toString(16).padStart(8, '0')}`;
+    }
+
+    async function ensureDefaultPasswordHash() {
+      try {
+        const existingHash = localStorage.getItem(AUTH_HASH_STORAGE_KEY);
+        const defaultHash = existingHash || (await hashPasswordSha256(DEFAULT_PASSCODE));
+        if (!existingHash) {
+          localStorage.setItem(AUTH_HASH_STORAGE_KEY, defaultHash);
+        }
+
+        const rawUsers = localStorage.getItem(ADMIN_USERS_STORAGE_KEY);
+        if (!rawUsers) {
+          adminUsers = [
+            { username: 'admin', role: 'Admin', passwordHash: defaultHash, isPrimary: true }
+          ];
+          localStorage.setItem(ADMIN_USERS_STORAGE_KEY, JSON.stringify(adminUsers));
+        } else {
+          const parsedUsers = JSON.parse(rawUsers);
+          if (Array.isArray(parsedUsers) && parsedUsers.length > 0) {
+            adminUsers = parsedUsers.filter(
+              (u) => u && typeof u.username === 'string' && typeof u.passwordHash === 'string'
+            );
+          }
+          if (adminUsers.length === 0) {
+            adminUsers = [
+              { username: 'admin', role: 'Admin', passwordHash: defaultHash, isPrimary: true }
+            ];
+            localStorage.setItem(ADMIN_USERS_STORAGE_KEY, JSON.stringify(adminUsers));
+          }
+        }
+
+        const savedActiveUser =
+          sessionStorage.getItem(ACTIVE_USER_STORAGE_KEY) ||
+          localStorage.getItem(ACTIVE_USER_STORAGE_KEY) ||
+          adminUsers[0].username;
+        activeAdminUsername = adminUsers.some((u) => u.username === savedActiveUser)
+          ? savedActiveUser
+          : adminUsers[0].username;
+
+        return defaultHash;
+      } catch (err) {
+        console.error('Gagal menginisialisasi hash password dan daftar user admin:', err);
+        return '';
+      }
+    }
+
+    function saveAdminUsers() {
+      try {
+        localStorage.setItem(ADMIN_USERS_STORAGE_KEY, JSON.stringify(adminUsers));
+        const primaryUser = adminUsers.find((u) => u.isPrimary) || adminUsers[0];
+        if (primaryUser?.passwordHash) {
+          localStorage.setItem(AUTH_HASH_STORAGE_KEY, primaryUser.passwordHash);
+        }
+      } catch (err) {
+        console.error('Gagal menyimpan daftar user admin:', err);
+      }
+    }
+
+    async function verifyAnyAdminPassword(plainText) {
+      await ensureDefaultPasswordHash();
+      const inputHash = await hashPasswordSha256(plainText);
+      const matchedUser = adminUsers.find((u) => u.passwordHash === inputHash);
+      if (matchedUser) {
+        return { valid: true, user: matchedUser, hash: inputHash };
+      }
+      const primaryHash = localStorage.getItem(AUTH_HASH_STORAGE_KEY) || '';
+      if (primaryHash && inputHash === primaryHash) {
+        return {
+          valid: true,
+          user: adminUsers.find((u) => u.isPrimary) || adminUsers[0] || { username: 'admin' },
+          hash: inputHash
+        };
+      }
+      return { valid: false, user: null, hash: inputHash };
+    }
+
+    function setActiveAdminUserSession(username) {
+      activeAdminUsername = username || 'admin';
+      try {
+        sessionStorage.setItem(ACTIVE_USER_STORAGE_KEY, activeAdminUsername);
+        if (sessionPersistencePref === 'browser') {
+          localStorage.setItem(ACTIVE_USER_STORAGE_KEY, activeAdminUsername);
+        } else {
+          localStorage.removeItem(ACTIVE_USER_STORAGE_KEY);
+        }
+      } catch (err) {
+        console.error('Gagal menyimpan user aktif sesi:', err);
+      }
+    }
+
+    function renderAdminUsersList() {
+      if (usersCountBadgeEl) {
+        usersCountBadgeEl.textContent = `${adminUsers.length} User`;
+      }
+      if (!adminUsersListEl) return;
+
+      adminUsersListEl.innerHTML = adminUsers
+        .map((user) => {
+          const isCurrent = user.username === activeAdminUsername;
+          const canDelete = !user.isPrimary && adminUsers.length > 1;
+          return `
+            <div class="rounded-xl bg-[#141210] border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs sm:text-sm font-semibold text-white truncate">
+                    ${escapeHtml(user.username)}
+                  </span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25">
+                    ${escapeHtml(user.role || 'Admin')}
+                  </span>
+                  ${
+                    isCurrent
+                      ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Aktif</span>'
+                      : ''
+                  }
+                </div>
+              </div>
+              ${
+                canDelete
+                  ? `<button
+                      type="button"
+                      data-remove-user="${escapeHtml(user.username)}"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 transition cursor-pointer shrink-0"
+                    >
+                      Hapus
+                    </button>`
+                  : `<span class="text-[11px] text-stone-500 shrink-0">${user.isPrimary ? 'Utama' : 'Terkunci'}</span>`
+              }
+            </div>
+          `;
+        })
+        .join('');
+
+      adminUsersListEl.querySelectorAll('[data-remove-user]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetUsername = btn.getAttribute('data-remove-user') || '';
+          if (!targetUsername) return;
+          openConfirm(
+            'Hapus User Admin?',
+            `Apakah Anda yakin ingin menghapus user "${targetUsername}"?`,
+            () => {
+              adminUsers = adminUsers.filter((u) => u.username !== targetUsername);
+              if (activeAdminUsername === targetUsername) {
+                setActiveAdminUserSession(adminUsers[0]?.username || 'admin');
+              }
+              saveAdminUsers();
+              renderAdminUsersList();
+              showToast(`User "${targetUsername}" berhasil dihapus.`);
+            }
+          );
+        });
+      });
+    }
+
+    function openUsersModal() {
+      if (!usersModalEl) return;
+      renderAdminUsersList();
+      if (newUsernameInputEl) newUsernameInputEl.value = '';
+      if (newUserPasswordInputEl) newUserPasswordInputEl.value = '';
+      if (newUserRoleSelectEl) newUserRoleSelectEl.value = 'Admin';
+      usersModalEl.classList.remove('hidden');
+      usersModalEl.classList.add('flex');
+      setTimeout(() => {
+        if (newUsernameInputEl) newUsernameInputEl.focus();
+      }, 30);
+    }
+
+    function closeUsersModal() {
+      if (!usersModalEl) return;
+      usersModalEl.classList.add('hidden');
+      usersModalEl.classList.remove('flex');
+    }
+
+    function getSessionPersistencePref() {
+      try {
+        const pref = localStorage.getItem(SESSION_PREF_STORAGE_KEY);
+        return pref === 'browser' ? 'browser' : 'tab';
+      } catch {
+        return 'tab';
+      }
+    }
+
+    function updateSessionButtonsUI() {
+      const isBrowser = sessionPersistencePref === 'browser';
+      if (sessionTabBtn) {
+        sessionTabBtn.className = isBrowser
+          ? 'px-3 py-2 rounded-xl text-xs font-medium border bg-white/5 text-stone-300 border-white/10 hover:bg-white/10 transition cursor-pointer text-left'
+          : 'px-3 py-2 rounded-xl text-xs font-medium border bg-amber-400/15 text-amber-200 border-amber-300/35 transition cursor-pointer text-left';
+      }
+      if (sessionBrowserBtn) {
+        sessionBrowserBtn.className = isBrowser
+          ? 'px-3 py-2 rounded-xl text-xs font-medium border bg-amber-400/15 text-amber-200 border-amber-300/35 transition cursor-pointer text-left'
+          : 'px-3 py-2 rounded-xl text-xs font-medium border bg-white/5 text-stone-300 border-white/10 hover:bg-white/10 transition cursor-pointer text-left';
+      }
+      if (sessionModeBadgeEl) {
+        sessionModeBadgeEl.textContent = isBrowser ? 'Sesi: Ingat Browser' : 'Sesi: Tab Aktif';
+      }
+    }
+
+    function setSessionPersistencePref(pref) {
+      sessionPersistencePref = pref === 'browser' ? 'browser' : 'tab';
+      try {
+        localStorage.setItem(SESSION_PREF_STORAGE_KEY, sessionPersistencePref);
+        if (isAdminAuthenticated) {
+          if (sessionPersistencePref === 'browser') {
+            localStorage.setItem(PERSIST_UNLOCK_STORAGE_KEY, '1');
+            localStorage.setItem(ACTIVE_USER_STORAGE_KEY, activeAdminUsername);
+          } else {
+            localStorage.removeItem(PERSIST_UNLOCK_STORAGE_KEY);
+            localStorage.removeItem(ACTIVE_USER_STORAGE_KEY);
+          }
+        }
+      } catch (err) {
+        console.error('Gagal menyimpan preferensi sesi admin:', err);
+      }
+      updateSessionButtonsUI();
+    }
+
+    function persistUnlockState(unlocked) {
+      isAdminAuthenticated = Boolean(unlocked);
+      try {
+        if (isAdminAuthenticated) {
+          sessionStorage.setItem(SESSION_STORAGE_KEY, '1');
+          sessionStorage.setItem(ACTIVE_USER_STORAGE_KEY, activeAdminUsername);
+          if (sessionPersistencePref === 'browser') {
+            localStorage.setItem(PERSIST_UNLOCK_STORAGE_KEY, '1');
+            localStorage.setItem(ACTIVE_USER_STORAGE_KEY, activeAdminUsername);
+          } else {
+            localStorage.removeItem(PERSIST_UNLOCK_STORAGE_KEY);
+            localStorage.removeItem(ACTIVE_USER_STORAGE_KEY);
+          }
+        } else {
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+          sessionStorage.removeItem(ACTIVE_USER_STORAGE_KEY);
+          localStorage.removeItem(PERSIST_UNLOCK_STORAGE_KEY);
+          localStorage.removeItem(ACTIVE_USER_STORAGE_KEY);
+        }
+      } catch (err) {
+        console.error('Gagal menyimpan status sesi admin:', err);
+      }
+      updateSessionButtonsUI();
+    }
+
+    function restoreUnlockedSessionState() {
+      sessionPersistencePref = getSessionPersistencePref();
+      try {
+        const tabUnlocked = sessionStorage.getItem(SESSION_STORAGE_KEY) === '1';
+        const persistUnlocked =
+          sessionPersistencePref === 'browser' &&
+          localStorage.getItem(PERSIST_UNLOCK_STORAGE_KEY) === '1';
+        isAdminAuthenticated = Boolean(tabUnlocked || persistUnlocked);
+      } catch {
+        isAdminAuthenticated = false;
+      }
+      updateSessionButtonsUI();
+    }
+
+    function getAppsScriptUrl() {
+      try {
+        const saved = String(localStorage.getItem(APPS_SCRIPT_URL_STORAGE_KEY) || '').trim();
+        return saved || String(DEFAULT_APPS_SCRIPT_URL || '').trim();
+      } catch {
+        return String(DEFAULT_APPS_SCRIPT_URL || '').trim();
+      }
+    }
+
+    function isGoogleScriptHosted() {
+      return Boolean(window.google && window.google.script && window.google.script.run);
+    }
+
+    function updateAppsScriptBadge() {
+      const url = getAppsScriptUrl();
+      if (appsScriptUrlInputEl && document.activeElement !== appsScriptUrlInputEl) {
+        appsScriptUrlInputEl.value = url;
+      }
+      if (!appsScriptStatusBadgeEl) return;
+      if (isGoogleScriptHosted()) {
+        appsScriptStatusBadgeEl.textContent = 'Terhubung Langsung (Google Apps Script Native)';
+        appsScriptStatusBadgeEl.className = 'font-mono text-[11px] text-emerald-300';
+      } else if (isSafeHttpUrl(url)) {
+        appsScriptStatusBadgeEl.textContent = 'Terhubung ke Apps Script';
+        appsScriptStatusBadgeEl.className = 'font-mono text-[11px] text-emerald-300';
+      } else {
+        appsScriptStatusBadgeEl.textContent = 'Mode Lokal (localStorage)';
+        appsScriptStatusBadgeEl.className = 'font-mono text-[11px] text-stone-400';
+      }
+    }
+
+    async function pushAppsToScript(silent = false) {
+      if (isGoogleScriptHosted()) {
+        return new Promise((resolve) => {
+          window.google.script.run
+            .withSuccessHandler(() => {
+              if (!silent) showToast('Tersimpan langsung ke Google Spreadsheet.');
+              resolve(true);
+            })
+            .withFailureHandler((err) => {
+              console.error('Gagal menyimpan via google.script.run:', err);
+              if (!silent) showToast('Gagal menyimpan ke Google Spreadsheet.');
+              resolve(false);
+            })
+            .serverSaveApps(apps);
+        });
+      }
+
+      const url = getAppsScriptUrl();
+      if (!isSafeHttpUrl(url)) {
+        if (!silent) showToast('Masukkan URL Web App Google Apps Script yang valid terlebih dahulu.');
+        return false;
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveApps', apps })
+        });
+        if (!silent) showToast('Data aplikasi dikirim ke Google Apps Script.');
+        return true;
+      } catch (err) {
+        console.error('Gagal mengirim data ke Google Apps Script:', err);
+        if (!silent) showToast('Gagal sinkronisasi ke Google Apps Script.');
+        return false;
+      }
+    }
+
+    async function pullAppsFromScript(silent = false) {
+      if (isGoogleScriptHosted()) {
+        return new Promise((resolve) => {
+          window.google.script.run
+            .withSuccessHandler((res) => {
+              if (res && res.ok && Array.isArray(res.apps) && res.apps.length > 0) {
+                apps = res.apps.map((item, idx) => normalizeAppItem(item, idx));
+                saveApps({ skipRemotePush: true });
+                renderAdminAppsList();
+                if (currentView === 'client') renderClientShowcase();
+                if (!silent) showToast(`Berhasil memuat ${apps.length} aplikasi dari Google Sheets.`);
+                resolve(true);
+              } else {
+                resolve(false);
+              }
+            })
+            .withFailureHandler((err) => {
+              console.error('Gagal memuat via google.script.run:', err);
+              if (!silent) showToast('Gagal memuat data dari Google Sheets.');
+              resolve(false);
+            })
+            .serverGetApps();
+        });
+      }
+
+      const url = getAppsScriptUrl();
+      if (!isSafeHttpUrl(url)) {
+        if (!silent) showToast('URL Google Apps Script belum diatur.');
+        return false;
+      }
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=getApps`, { method: 'GET', redirect: 'follow' });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.apps) && data.apps.length > 0) {
+          apps = data.apps.map((item, idx) => normalizeAppItem(item, idx));
+          saveApps({ skipRemotePush: true });
+          renderAdminAppsList();
+          if (currentView === 'client') renderClientShowcase();
+          if (!silent) showToast(`Berhasil memuat ${apps.length} aplikasi dari Google Apps Script.`);
+          return true;
+        }
+        if (!silent) showToast('Tidak ada data aplikasi baru di Google Apps Script.');
+        return false;
+      } catch (err) {
+        console.error('Gagal memuat data dari Google Apps Script:', err);
+        if (!silent) showToast('Gagal membaca data dari Google Apps Script (cek akses deployment).');
+        return false;
+      }
+    }
+
+    function saveApps(options = {}) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+        if (appCountBadgeEl) {
+          appCountBadgeEl.textContent = apps.length;
+        }
+        if (!options.skipRemotePush && (isGoogleScriptHosted() || isSafeHttpUrl(getAppsScriptUrl()))) {
+          pushAppsToScript(true);
+        }
+      } catch (err) {
+        console.error('Gagal menyimpan data aplikasi ke localStorage:', err);
+        showToast('Gagal menyimpan perubahan ke localStorage.');
+      }
+    }
+
+    function detectInitialViewFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const viewParam = (params.get('view') || '').toLowerCase();
+        if (viewParam === 'admin') return 'admin';
+        if (viewParam === 'client') return 'client';
+        if (window.location.hash.toLowerCase() === '#admin') return 'admin';
+      } catch (err) {
+        console.error('Gagal membaca parameter URL:', err);
+      }
+      return 'client';
+    }
+
+    function syncUrlViewParam(view) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('view', view);
+        window.history.replaceState({}, '', url.toString());
+      } catch (err) {
+        // Mengabaikan jika history.replaceState dibatasi oleh environment sandbox
+      }
+    }
+
+    function getThemeById(themeId) {
+      return PARALLAX_THEMES.find((t) => t.id === themeId) || PARALLAX_THEMES[0];
+    }
+
+    function isSafeHttpUrl(urlStr) {
+      if (!urlStr) return false;
+      try {
+        const parsed = new URL(urlStr);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    function copyTextToClipboard(text, successMsg = 'URL berhasil disalin.') {
+      if (!text) {
+        showToast('URL aplikasi belum diisi.');
+        return;
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+        return;
+      }
+      fallbackCopy(text, successMsg);
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        if (copied) {
+          showToast(successMsg);
+        } else {
+          showToast('Tidak dapat menyalin URL otomatis.');
+        }
+      } catch (err) {
+        console.error('Gagal menyalin ke clipboard:', err);
+        showToast('Gagal menyalin URL.');
+      }
+    }
+
+    function setViewMode(targetView, { skipAuthCheck = false } = {}) {
+      if (targetView === 'admin') {
+        if (!isAdminAuthenticated && !skipAuthCheck) {
+          openAuthModal('unlock');
+          return;
+        }
+        currentView = 'admin';
+        syncUrlViewParam('admin');
+        setVisibility(stageEl, true);
+        setVisibility(indicatorsEl, true);
+        setVisibility(clientNavControlsEl, true);
+        setVisibility(adminWorkspaceEl, false);
+        if (brandLabelEl) brandLabelEl.textContent = 'Admin Panel';
+        if (switchViewTextEl) switchViewTextEl.textContent = 'Client Page';
+        if (appCountBadgeEl) appCountBadgeEl.textContent = apps.length;
+        updateSessionButtonsUI();
+        renderThemePicker();
+        renderAdminAppsList();
+      } else {
+        currentView = 'client';
+        syncUrlViewParam('client');
+        setVisibility(adminWorkspaceEl, true);
+        setVisibility(stageEl, false);
+        setVisibility(clientNavControlsEl, false);
+        if (brandLabelEl) brandLabelEl.textContent = 'LIEXIANDE app suites';
+        if (switchViewTextEl) switchViewTextEl.textContent = 'Admin Panel';
+        if (appCountBadgeEl) appCountBadgeEl.textContent = apps.length;
+        renderClientShowcase();
+        updateSectionIndicators(getVisibleApps().length, activeSectionIndex);
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openAuthModal(mode = 'unlock') {
+      authModalMode = mode;
+      if (currentPasswordInputEl) currentPasswordInputEl.value = '';
+      if (primaryPasswordInputEl) primaryPasswordInputEl.value = '';
+      if (confirmPasswordInputEl) confirmPasswordInputEl.value = '';
+      updateSessionButtonsUI();
+
+      if (mode === 'unlock') {
+        if (authModalTitleEl) authModalTitleEl.textContent = 'Kunci Akses Admin';
+        if (authModalDescEl) {
+          authModalDescEl.textContent =
+            'Masukkan password atau passcode admin untuk mengakses halaman pengelolaan aplikasi.';
+        }
+        setVisibility(currentPasswordGroupEl, true);
+        if (primaryPasswordLabelEl) primaryPasswordLabelEl.textContent = 'Password / Passcode Admin *';
+        if (primaryPasswordInputEl) {
+          primaryPasswordInputEl.placeholder = 'Masukkan password atau passcode...';
+        }
+        setVisibility(confirmPasswordGroupEl, true);
+        if (submitAuthBtn) submitAuthBtn.textContent = 'Buka Admin Panel';
+      } else {
+        if (authModalTitleEl) authModalTitleEl.textContent = 'Ganti Password Admin';
+        if (authModalDescEl) {
+          authModalDescEl.textContent =
+            'Verifikasi password saat ini lalu tetapkan password baru (hash SHA-256 akan disimpan di localStorage).';
+        }
+        setVisibility(currentPasswordGroupEl, false);
+        if (primaryPasswordLabelEl) primaryPasswordLabelEl.textContent = 'Password Baru *';
+        if (primaryPasswordInputEl) primaryPasswordInputEl.placeholder = 'Minimal 4 karakter...';
+        setVisibility(confirmPasswordGroupEl, false);
+        if (submitAuthBtn) submitAuthBtn.textContent = 'Simpan Password Baru';
+      }
+
+      if (authModalEl) {
+        authModalEl.classList.remove('hidden');
+        authModalEl.classList.add('flex');
+      }
+      setTimeout(() => {
+        if (mode === 'change') {
+          if (currentPasswordInputEl) currentPasswordInputEl.focus();
+        } else if (primaryPasswordInputEl) {
+          primaryPasswordInputEl.focus();
+        }
+      }, 40);
+    }
+
+    function closeAuthModal() {
+      if (!authModalEl) return;
+      authModalEl.classList.add('hidden');
+      authModalEl.classList.remove('flex');
+      if (currentPasswordInputEl) currentPasswordInputEl.value = '';
+      if (primaryPasswordInputEl) primaryPasswordInputEl.value = '';
+      if (confirmPasswordInputEl) confirmPasswordInputEl.value = '';
+    }
+
+    function lockAdminSession({ redirectToClient = false } = {}) {
+      persistUnlockState(false);
+      showToast('Admin Panel telah dikunci.');
+      if (redirectToClient || currentView === 'admin') {
+        setViewMode('client');
+      }
+    }
+
+    function getVisibleApps() {
+      return apps.filter((app) => app.visible !== false);
+    }
+
+    function scrollToSection(index) {
+      const visibleApps = getVisibleApps();
+      if (visibleApps.length === 0) return;
+      const clamped = Math.max(0, Math.min(index, visibleApps.length - 1));
+      const targetEl = document.getElementById(`parallax-app-${clamped}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updateParallaxDepth() {
+      if (currentView !== 'client') return;
+      const visibleApps = getVisibleApps();
+      if (visibleApps.length === 0) return;
+
+      const viewportHeight = window.innerHeight || 1;
+      let closestIdx = 0;
+      let closestDist = Infinity;
+
+      visibleApps.forEach((_, idx) => {
+        const sectionEl = document.getElementById(`parallax-app-${idx}`);
+        if (!sectionEl) return;
+
+        const rect = sectionEl.getBoundingClientRect();
+        const sectionCenter = rect.top + rect.height / 2;
+        const viewportCenter = viewportHeight / 2;
+        const dist = Math.abs(sectionCenter - viewportCenter);
+
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
+
+        const progress = (viewportCenter - sectionCenter) / viewportHeight;
+        const clampedProgress = Math.max(-1.5, Math.min(1.5, progress));
+
+        const bgLayer = sectionEl.querySelector('.parallax-bg');
+        const midLayer = sectionEl.querySelector('.parallax-mid');
+        const fgLayer = sectionEl.querySelector('.parallax-fg');
+
+        if (bgLayer) {
+          const bgY = clampedProgress * 36 + pointerOffset.y * 10;
+          const bgX = pointerOffset.x * 12;
+          bgLayer.style.transform = `translate3d(${bgX.toFixed(1)}px, ${bgY.toFixed(1)}px, 0) scale(1.08)`;
+        }
+
+        if (midLayer) {
+          const midY = clampedProgress * -22 + pointerOffset.y * 16;
+          const midX = pointerOffset.x * 18;
+          midLayer.style.transform = `translate3d(${midX.toFixed(1)}px, ${midY.toFixed(1)}px, 0)`;
+        }
+
+        if (fgLayer) {
+          const fgY = clampedProgress * -12 + pointerOffset.y * 6;
+          const fgX = pointerOffset.x * 6;
+          fgLayer.style.transform = `translate3d(${fgX.toFixed(1)}px, ${fgY.toFixed(1)}px, 0)`;
+        }
+      });
+
+      activeSectionIndex = closestIdx;
+      updateSectionIndicators(visibleApps.length, activeSectionIndex);
+    }
+
+    function updateSectionIndicators(total, activeIdx) {
+      if (!indicatorsEl) return;
+      const dots = indicatorsEl.querySelectorAll('[data-section-dot]');
+      dots.forEach((dot, idx) => {
+        if (idx === activeIdx) {
+          dot.className =
+            'w-3 h-8 rounded-full bg-amber-300 transition-all duration-300 cursor-pointer shadow-md';
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.className =
+            'w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 cursor-pointer';
+          dot.removeAttribute('aria-current');
+        }
+      });
+      if (total <= 1) {
+        setVisibility(indicatorsEl, true);
+      } else if (currentView === 'client') {
+        setVisibility(indicatorsEl, false);
+      }
+    }
+
+    function renderClientShowcase() {
+      if (!stageEl) return;
+      const visibleApps = getVisibleApps();
+
+      if (visibleApps.length === 0) {
+        stageEl.innerHTML = `
+          <section class="min-h-screen w-full flex items-center justify-center px-6 pt-20 pb-12">
+            <div class="max-w-lg w-full rounded-3xl bg-[#141210]/90 border border-white/10 p-8 text-center shadow-2xl">
+              <p class="font-mono text-xs uppercase tracking-widest text-amber-300 mb-2">Client View</p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Belum Ada Aplikasi Ditampilkan</h2>
+              <p class="text-sm text-stone-400 mb-6 leading-relaxed">
+                Semua aplikasi sedang disembunyikan atau daftar masih kosong. Buka Admin Panel untuk mengaktifkan atau menambah aplikasi baru.
+              </p>
+              <button
+                type="button"
+                id="emptyStateOpenAdminBtn"
+                class="px-5 py-3 rounded-2xl bg-[#faf8f5] text-[#0b0a09] font-semibold text-sm hover:bg-stone-200 transition cursor-pointer"
+              >
+                Buka Admin Panel
+              </button>
+            </div>
+          </section>
+        `;
+        if (indicatorsEl) indicatorsEl.innerHTML = '';
+        const emptyAdminBtn = getEl('emptyStateOpenAdminBtn');
+        if (emptyAdminBtn) {
+          emptyAdminBtn.addEventListener('click', () => setViewMode('admin'));
+        }
+        return;
+      }
+
+      stageEl.innerHTML = visibleApps
+        .map((app, index) => {
+          const theme = getThemeById(app.themeId);
+          const numberLabel = String(index + 1).padStart(2, '0');
+          const safeUrl = isSafeHttpUrl(app.url) ? app.url : '';
+          const safeImg = isSafeHttpUrl(app.imageUrl) ? app.imageUrl : '';
+
+          const bgVisualHtml = safeImg
+            ? `
+              <img
+                src="${escapeHtml(safeImg)}"
+                alt="${escapeHtml(app.title)}"
+                class="w-full h-full object-cover opacity-35"
+                onerror="this.style.display='none';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-b ${theme.gradient}"></div>
+            `
+            : `
+              <div class="w-full h-full bg-gradient-to-br ${theme.gradient}"></div>
+            `;
+
+          const actionButtonsHtml = safeUrl
+            ? `
+              <a
+                href="${escapeHtml(safeUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#faf8f5] text-[#0b0a09] font-semibold text-sm sm:text-base hover:bg-stone-200 transition shadow-lg"
+              >
+                <span>Buka ${escapeHtml(app.title)}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                data-copy-url="${escapeHtml(safeUrl)}"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-stone-100 border border-white/15 font-medium text-sm transition cursor-pointer"
+              >
+                Salin URL
+              </button>
+            `
+            : `
+              <span class="inline-flex items-center px-5 py-3.5 rounded-2xl bg-white/5 text-stone-400 border border-white/10 text-sm">
+                URL belum diatur di Admin Panel
+              </span>
+            `;
+
+          const nextBtnHtml =
+            index < visibleApps.length - 1
+              ? `
+                <button
+                  type="button"
+                  data-scroll-to="${index + 1}"
+                  class="mt-10 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-stone-400 hover:text-white transition cursor-pointer"
+                >
+                  <span>Berikutnya: ${escapeHtml(visibleApps[index + 1].title)}</span>
+                  <span aria-hidden="true">↓</span>
+                </button>
+              `
+              : `
+                <button
+                  type="button"
+                  data-scroll-to="0"
+                  class="mt-10 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-stone-400 hover:text-white transition cursor-pointer"
+                >
+                  <span>Kembali ke #01 ${escapeHtml(visibleApps[0].title)}</span>
+                  <span aria-hidden="true">↑</span>
+                </button>
+              `;
+
+          return `
+            <section
+              id="parallax-app-${index}"
+              class="relative min-h-screen w-full flex items-center justify-center px-6 sm:px-10 pt-24 pb-16 overflow-hidden border-b border-white/5"
+            >
+              <div
+                class="parallax-bg pointer-events-none absolute inset-0 transition-transform duration-150 ease-out will-change-transform"
+                style="transform: translate3d(0px, 0px, 0) scale(1.08);"
+              >
+                ${bgVisualHtml}
+              </div>
+
+              <div
+                class="parallax-mid pointer-events-none absolute inset-0 transition-transform duration-150 ease-out will-change-transform"
+                style="transform: translate3d(0px, 0px, 0);"
+              >
+                <div
+                  class="absolute -top-24 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full blur-3xl"
+                  style="background: ${theme.orbA};"
+                ></div>
+                <div
+                  class="absolute -bottom-24 -right-24 w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full blur-3xl"
+                  style="background: ${theme.orbB};"
+                ></div>
+              </div>
+
+              <div
+                class="parallax-fg relative z-10 max-w-4xl w-full transition-transform duration-150 ease-out will-change-transform"
+                style="transform: translate3d(0px, 0px, 0);"
+              >
+                <div class="parallax-glass-card rounded-[2rem] border border-white/10 p-7 sm:p-11 md:p-12">
+                  <div class="flex flex-wrap items-center gap-3 mb-5">
+                    <span class="font-mono text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-black/45 border ${theme.accentBorder} ${theme.accentText}">
+                      #${numberLabel}
+                    </span>
+                    <span class="text-xs font-medium px-3 py-1 rounded-full border ${theme.accentBadge}">
+                      ${escapeHtml(app.badge)}
+                    </span>
+                    <span class="text-xs font-mono text-stone-400">
+                      ${index + 1} / ${visibleApps.length}
+                    </span>
+                  </div>
+
+                  <h2 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.04] mb-5">
+                    ${escapeHtml(app.title)}
+                  </h2>
+
+                  <p class="text-base sm:text-xl text-stone-200/90 max-w-2xl leading-relaxed mb-8">
+                    ${escapeHtml(app.subtitle)}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-3">
+                    ${actionButtonsHtml}
+                  </div>
+
+                  ${nextBtnHtml}
+                </div>
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+
+      if (indicatorsEl) {
+        indicatorsEl.innerHTML = visibleApps
+          .map(
+            (app, idx) => `
+              <button
+                type="button"
+                data-section-dot="${idx}"
+                title="${escapeHtml(app.title)}"
+                aria-label="Ke section ${escapeHtml(app.title)}"
+                class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 cursor-pointer"
+              ></button>
+            `
+          )
+          .join('');
+
+        indicatorsEl.querySelectorAll('[data-section-dot]').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            scrollToSection(Number(dot.getAttribute('data-section-dot')));
+          });
+        });
+      }
+
+      stageEl.querySelectorAll('[data-copy-url]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyTextToClipboard(btn.getAttribute('data-copy-url') || '', 'URL aplikasi berhasil disalin.');
+        });
+      });
+
+      stageEl.querySelectorAll('[data-scroll-to]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          scrollToSection(Number(btn.getAttribute('data-scroll-to')));
+        });
+      });
+
+      activeSectionIndex = Math.min(activeSectionIndex, Math.max(0, visibleApps.length - 1));
+      updateParallaxDepth();
+    }
+
+    function renderThemePicker() {
+      if (!themePickerEl) return;
+      themePickerEl.innerHTML = PARALLAX_THEMES.map((theme) => {
+        const active = theme.id === selectedThemeId;
+        return `
+          <button
+            type="button"
+            data-theme-id="${theme.id}"
+            class="px-3 py-2 rounded-xl text-xs font-medium border flex items-center gap-2 transition cursor-pointer text-left ${
+              active
+                ? 'bg-amber-400/15 border-amber-300/45 text-amber-200'
+                : 'bg-[#0b0a09] border-white/10 text-stone-300 hover:border-white/25'
+            }"
+          >
+            <span
+              class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20"
+              style="background: ${theme.orbA};"
+            ></span>
+            <span class="truncate">${escapeHtml(theme.name)}</span>
+          </button>
+        `;
+      }).join('');
+
+      themePickerEl.querySelectorAll('[data-theme-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedThemeId = btn.getAttribute('data-theme-id') || PARALLAX_THEMES[0].id;
+          renderThemePicker();
+        });
+      });
+    }
+
+    function resetAppForm() {
+      if (editingAppIdInputEl) editingAppIdInputEl.value = '';
+      if (appTitleInputEl) appTitleInputEl.value = '';
+      if (appBadgeInputEl) appBadgeInputEl.value = '';
+      if (appUrlInputEl) appUrlInputEl.value = '';
+      if (appImageInputEl) appImageInputEl.value = '';
+      if (appSubtitleInputEl) appSubtitleInputEl.value = '';
+      if (appVisibleInputEl) appVisibleInputEl.checked = true;
+      selectedThemeId = PARALLAX_THEMES[0].id;
+      if (formHeadingEl) formHeadingEl.textContent = 'Tambah Aplikasi Baru';
+      if (submitAppBtn) submitAppBtn.textContent = 'Simpan Aplikasi';
+      setVisibility(cancelEditBtn, true);
+      renderThemePicker();
+    }
+
+    function startEditApp(appId) {
+      const target = apps.find((item) => item.id === appId);
+      if (!target) return;
+      if (editingAppIdInputEl) editingAppIdInputEl.value = target.id;
+      if (appTitleInputEl) appTitleInputEl.value = target.title;
+      if (appBadgeInputEl) appBadgeInputEl.value = target.badge;
+      if (appUrlInputEl) appUrlInputEl.value = target.url;
+      if (appImageInputEl) appImageInputEl.value = target.imageUrl || '';
+      if (appSubtitleInputEl) appSubtitleInputEl.value = target.subtitle;
+      if (appVisibleInputEl) appVisibleInputEl.checked = target.visible !== false;
+      selectedThemeId = target.themeId || PARALLAX_THEMES[0].id;
+      if (formHeadingEl) formHeadingEl.textContent = `Edit Aplikasi: ${target.title}`;
+      if (submitAppBtn) submitAppBtn.textContent = 'Perbarui Aplikasi';
+      setVisibility(cancelEditBtn, false);
+      renderThemePicker();
+      if (appTitleInputEl) appTitleInputEl.focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function moveAppItem(index, delta) {
+      const targetIdx = index + delta;
+      if (index < 0 || index >= apps.length || targetIdx < 0 || targetIdx >= apps.length) return;
+      const copy = [...apps];
+      const [moved] = copy.splice(index, 1);
+      copy.splice(targetIdx, 0, moved);
+      apps = copy;
+      saveApps();
+      renderAdminAppsList();
+      showToast(`Urutan "${moved.title}" diperbarui ke posisi #${targetIdx + 1}.`);
+    }
+
+    function toggleAppVisibility(appId) {
+      const idx = apps.findIndex((item) => item.id === appId);
+      if (idx === -1) return;
+      apps[idx].visible = apps[idx].visible === false ? true : false;
+      saveApps();
+      renderAdminAppsList();
+      showToast(
+        `"${apps[idx].title}" ${apps[idx].visible ? 'ditampilkan di' : 'disembunyikan dari'} Client Page.`
+      );
+    }
+
+    function deleteAppItem(appId) {
+      const target = apps.find((item) => item.id === appId);
+      if (!target) return;
+      openConfirm(
+        'Hapus Aplikasi?',
+        `Hapus "${target.title}" dari daftar aplikasi?`,
+        () => {
+          apps = apps.filter((item) => item.id !== appId);
+          if (editingAppIdInputEl && editingAppIdInputEl.value === appId) {
+            resetAppForm();
+          }
+          saveApps();
+          renderAdminAppsList();
+          showToast(`Aplikasi "${target.title}" telah dihapus.`);
+        }
+      );
+    }
+
+    function renderAdminAppsList() {
+      if (adminListCountEl) {
+        adminListCountEl.textContent = `${apps.length} Item`;
+      }
+      if (!adminAppsListEl) return;
+
+      if (apps.length === 0) {
+        adminAppsListEl.innerHTML = `
+          <div class="rounded-2xl bg-[#0b0a09] border border-dashed border-white/15 p-8 text-center text-sm text-stone-400">
+            Belum ada aplikasi terdaftar. Gunakan formulir di samping untuk menambahkan aplikasi baru.
+          </div>
+        `;
+        return;
+      }
+
+      adminAppsListEl.innerHTML = apps
+        .map((app, index) => {
+          const theme = getThemeById(app.themeId);
+          const isVisible = app.visible !== false;
+          return `
+            <div class="rounded-2xl bg-[#0b0a09]/90 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/5 text-amber-300 border border-white/10">
+                    #${String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="font-bold text-sm sm:text-base text-white truncate">
+                    ${escapeHtml(app.title)}
+                  </span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full border ${theme.accentBadge}">
+                    ${escapeHtml(app.badge)}
+                  </span>
+                  ${
+                    !isVisible
+                      ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-stone-800 text-stone-400 border border-white/10">Tersembunyi</span>'
+                      : ''
+                  }
+                </div>
+                <p class="text-xs text-stone-400 line-clamp-2">${escapeHtml(app.subtitle)}</p>
+                <p class="font-mono text-[11px] text-stone-500 truncate">
+                  ${escapeHtml(app.url || '(URL belum diisi)')}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-move-up="${index}"
+                  ${index === 0 ? 'disabled' : ''}
+                  title="Naikkan urutan"
+                  class="px-2.5 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 disabled:opacity-30 text-stone-200 border border-white/10 transition cursor-pointer disabled:cursor-not-allowed"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  data-move-down="${index}"
+                  ${index === apps.length - 1 ? 'disabled' : ''}
+                  title="Turunkan urutan"
+                  class="px-2.5 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 disabled:opacity-30 text-stone-200 border border-white/10 transition cursor-pointer disabled:cursor-not-allowed"
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  data-toggle-vis="${app.id}"
+                  class="px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-stone-200 border border-white/10 transition cursor-pointer"
+                >
+                  ${isVisible ? 'Sembunyikan' : 'Tampilkan'}
+                </button>
+                <button
+                  type="button"
+                  data-edit-app="${app.id}"
+                  class="px-3 py-2 rounded-xl text-xs font-medium bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-300/30 transition cursor-pointer"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  data-delete-app="${app.id}"
+                  class="px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 transition cursor-pointer"
+                >
+                  Hapus
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      adminAppsListEl.querySelectorAll('[data-move-up]').forEach((btn) => {
+        btn.addEventListener('click', () => moveAppItem(Number(btn.getAttribute('data-move-up')), -1));
+      });
+      adminAppsListEl.querySelectorAll('[data-move-down]').forEach((btn) => {
+        btn.addEventListener('click', () => moveAppItem(Number(btn.getAttribute('data-move-down')), 1));
+      });
+      adminAppsListEl.querySelectorAll('[data-toggle-vis]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleAppVisibility(btn.getAttribute('data-toggle-vis') || ''));
+      });
+      adminAppsListEl.querySelectorAll('[data-edit-app]').forEach((btn) => {
+        btn.addEventListener('click', () => startEditApp(btn.getAttribute('data-edit-app') || ''));
+      });
+      adminAppsListEl.querySelectorAll('[data-delete-app]').forEach((btn) => {
+        btn.addEventListener('click', () => deleteAppItem(btn.getAttribute('data-delete-app') || ''));
+      });
+    }
+
+    if (switchViewBtn) {
+      switchViewBtn.addEventListener('click', () => {
+        if (currentView === 'client') {
+          setViewMode('admin');
+        } else {
+          setViewMode('client');
+        }
+      });
+    }
+
+    if (brandHomeBtn) {
+      brandHomeBtn.addEventListener('click', () => {
+        if (currentView === 'client') {
+          scrollToSection(0);
+        } else {
+          setViewMode('client');
+        }
+      });
+    }
+
+    if (prevAppBtn) {
+      prevAppBtn.addEventListener('click', () => {
+        scrollToSection(activeSectionIndex - 1);
+      });
+    }
+
+    if (nextAppBtn) {
+      nextAppBtn.addEventListener('click', () => {
+        scrollToSection(activeSectionIndex + 1);
+      });
+    }
+
+    if (goClientBtn) {
+      goClientBtn.addEventListener('click', () => {
+        setViewMode('client');
+      });
+    }
+
+    if (togglePasswordModalBtn) {
+      togglePasswordModalBtn.addEventListener('click', () => {
+        openAuthModal('change');
+      });
+    }
+
+    if (openUsersModalBtn) {
+      openUsersModalBtn.addEventListener('click', () => {
+        openUsersModal();
+      });
+    }
+
+    if (closeUsersModalBtn) {
+      closeUsersModalBtn.addEventListener('click', closeUsersModal);
+    }
+
+    if (addUserFormEl) {
+      addUserFormEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await ensureDefaultPasswordHash();
+          const username = newUsernameInputEl ? newUsernameInputEl.value.trim() : '';
+          const plainPass = newUserPasswordInputEl ? newUserPasswordInputEl.value.trim() : '';
+          const role = newUserRoleSelectEl ? newUserRoleSelectEl.value : 'Admin';
+
+          if (!username || username.length < 2) {
+            showToast('Username minimal 2 karakter.');
+            return;
+          }
+          if (plainPass.length < 4) {
+            showToast('Password user baru minimal 4 karakter.');
+            return;
+          }
+          const exists = adminUsers.some(
+            (u) => u.username.toLowerCase() === username.toLowerCase()
+          );
+          if (exists) {
+            showToast(`Username "${username}" sudah terdaftar.`);
+            return;
+          }
+
+          const passwordHash = await hashPasswordSha256(plainPass);
+          adminUsers.push({
+            username,
+            role,
+            passwordHash,
+            isPrimary: false
+          });
+          saveAdminUsers();
+          renderAdminUsersList();
+          if (newUsernameInputEl) newUsernameInputEl.value = '';
+          if (newUserPasswordInputEl) newUserPasswordInputEl.value = '';
+          showToast(`User "${username}" berhasil ditambahkan.`);
+        } catch (err) {
+          console.error('Gagal menambah user baru:', err);
+          showToast('Terjadi kesalahan saat menambah user.');
+        }
+      });
+    }
+
+    if (lockAdminBtn) {
+      lockAdminBtn.addEventListener('click', () => {
+        lockAdminSession({ redirectToClient: true });
+      });
+    }
+
+    if (sessionTabBtn) {
+      sessionTabBtn.addEventListener('click', () => {
+        setSessionPersistencePref('tab');
+      });
+    }
+
+    if (sessionBrowserBtn) {
+      sessionBrowserBtn.addEventListener('click', () => {
+        setSessionPersistencePref('browser');
+      });
+    }
+
+    if (cancelAuthBtn) {
+      cancelAuthBtn.addEventListener('click', () => {
+        closeAuthModal();
+        if (!isAdminAuthenticated && currentView !== 'admin') {
+          setViewMode('client');
+        }
+      });
+    }
+
+    if (authFormEl) {
+      authFormEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await ensureDefaultPasswordHash();
+          const primaryVal = primaryPasswordInputEl ? primaryPasswordInputEl.value.trim() : '';
+
+          if (authModalMode === 'unlock') {
+            if (!primaryVal) {
+              showToast('Masukkan password atau passcode admin terlebih dahulu.');
+              return;
+            }
+            const authResult = await verifyAnyAdminPassword(primaryVal);
+            if (!authResult.valid) {
+              showToast('Password atau passcode admin tidak sesuai.');
+              return;
+            }
+            setActiveAdminUserSession(authResult.user?.username || 'admin');
+            persistUnlockState(true);
+            closeAuthModal();
+            setViewMode('admin', { skipAuthCheck: true });
+            showToast(`Admin Panel terbuka (${activeAdminUsername}).`);
+          } else {
+            const currentVal = currentPasswordInputEl ? currentPasswordInputEl.value.trim() : '';
+            const confirmVal = confirmPasswordInputEl ? confirmPasswordInputEl.value.trim() : '';
+
+            if (!currentVal) {
+              showToast('Masukkan password saat ini terlebih dahulu.');
+              return;
+            }
+            const currentAuth = await verifyAnyAdminPassword(currentVal);
+            if (!currentAuth.valid) {
+              showToast('Password saat ini salah.');
+              return;
+            }
+            if (primaryVal.length < 4) {
+              showToast('Password baru minimal 4 karakter.');
+              return;
+            }
+            if (primaryVal !== confirmVal) {
+              showToast('Konfirmasi password baru tidak cocok.');
+              return;
+            }
+
+            const newHash = await hashPasswordSha256(primaryVal);
+            const targetIdx = adminUsers.findIndex(
+              (u) => u.username === (currentAuth.user?.username || activeAdminUsername)
+            );
+            if (targetIdx !== -1) {
+              adminUsers[targetIdx].passwordHash = newHash;
+            } else if (adminUsers.length > 0) {
+              adminUsers[0].passwordHash = newHash;
+            }
+            localStorage.setItem(AUTH_HASH_STORAGE_KEY, newHash);
+            saveAdminUsers();
+            persistUnlockState(true);
+            closeAuthModal();
+            showToast('Password admin berhasil diperbarui.');
+          }
+        } catch (err) {
+          console.error('Gagal memproses autentikasi admin:', err);
+          showToast('Terjadi kesalahan saat memverifikasi password.');
+        }
+      });
+    }
+
+    if (appFormEl) {
+      appFormEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = appTitleInputEl ? appTitleInputEl.value.trim().toUpperCase() : '';
+        const badge = appBadgeInputEl ? appBadgeInputEl.value.trim() || 'Web App' : 'Web App';
+        const url = appUrlInputEl ? appUrlInputEl.value.trim() : '';
+        const imageUrl = appImageInputEl ? appImageInputEl.value.trim() : '';
+        const subtitle = appSubtitleInputEl ? appSubtitleInputEl.value.trim() : '';
+        const visible = appVisibleInputEl ? Boolean(appVisibleInputEl.checked) : true;
+        const editingId = editingAppIdInputEl ? editingAppIdInputEl.value.trim() : '';
+
+        if (!title) {
+          showToast('Judul aplikasi wajib diisi.');
+          return;
+        }
+        if (!subtitle) {
+          showToast('Deskripsi singkat aplikasi wajib diisi.');
+          return;
+        }
+        if (url && !isSafeHttpUrl(url)) {
+          showToast('Gunakan URL yang diawali http:// atau https://.');
+          return;
+        }
+        if (imageUrl && !isSafeHttpUrl(imageUrl)) {
+          showToast('Gunakan URL gambar latar yang diawali http:// atau https://.');
+          return;
+        }
+
+        if (editingId) {
+          const idx = apps.findIndex((item) => item.id === editingId);
+          if (idx !== -1) {
+            apps[idx] = normalizeAppItem(
+              {
+                ...apps[idx],
+                title,
+                badge,
+                url,
+                imageUrl,
+                subtitle,
+                visible,
+                themeId: selectedThemeId
+              },
+              idx
+            );
+            saveApps();
+            resetAppForm();
+            renderAdminAppsList();
+            showToast(`Aplikasi "${title}" berhasil diperbarui.`);
+          }
+        } else {
+          const newApp = normalizeAppItem(
+            {
+              id: `app-${Date.now()}`,
+              title,
+              badge,
+              url,
+              imageUrl,
+              subtitle,
+              visible,
+              themeId: selectedThemeId
+            },
+            apps.length
+          );
+          apps.push(newApp);
+          saveApps();
+          resetAppForm();
+          renderAdminAppsList();
+          showToast(`Aplikasi "${title}" berhasil ditambahkan.`);
+        }
+      });
+    }
+
+    if (cancelEditBtn) {
+      cancelEditBtn.addEventListener('click', () => {
+        resetAppForm();
+        showToast('Mode edit dibatalkan.');
+      });
+    }
+
+    if (saveAppsScriptUrlBtn) {
+      saveAppsScriptUrlBtn.addEventListener('click', () => {
+        const rawUrl = appsScriptUrlInputEl ? appsScriptUrlInputEl.value.trim() : '';
+        if (rawUrl && !isSafeHttpUrl(rawUrl)) {
+          showToast('URL Web App harus diawali http:// atau https://.');
+          return;
+        }
+        try {
+          if (rawUrl) {
+            localStorage.setItem(APPS_SCRIPT_URL_STORAGE_KEY, rawUrl);
+            showToast('URL Google Apps Script disimpan.');
+          } else {
+            localStorage.removeItem(APPS_SCRIPT_URL_STORAGE_KEY);
+            showToast('URL Google Apps Script dikosongkan (mode lokal).');
+          }
+          updateAppsScriptBadge();
+        } catch (err) {
+          console.error('Gagal menyimpan URL Apps Script:', err);
+          showToast('Gagal menyimpan URL Apps Script.');
+        }
+      });
+    }
+
+    if (pullAppsScriptBtn) {
+      pullAppsScriptBtn.addEventListener('click', () => pullAppsFromScript(false));
+    }
+
+    if (syncAppsScriptBtn) {
+      syncAppsScriptBtn.addEventListener('click', () => pushAppsToScript(false));
+    }
+
+    if (exportJsonBtn) {
+      exportJsonBtn.addEventListener('click', () => {
+        try {
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            totalApps: apps.length,
+            apps
+          };
+          const jsonStr = JSON.stringify(payload, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const objectUrl = URL.createObjectURL(blob);
+          const anchor = document.createElement('a');
+          anchor.href = objectUrl;
+          anchor.download = 'apps-config.json';
+          document.body.appendChild(anchor);
+          anchor.click();
+          document.body.removeChild(anchor);
+          URL.revokeObjectURL(objectUrl);
+          showToast('Konfigurasi diekspor ke apps-config.json.');
+        } catch (err) {
+          console.error('Gagal mengekspor JSON:', err);
+          showToast('Gagal mengekspor konfigurasi JSON.');
+        }
+      });
+    }
+
+    if (importJsonInputEl) {
+      importJsonInputEl.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const candidateList = Array.isArray(parsed)
+              ? parsed
+              : Array.isArray(parsed?.apps)
+                ? parsed.apps
+                : null;
+
+            if (!candidateList) {
+              showToast('Format JSON tidak valid. Harus berupa array atau objek { apps: [...] }.');
+              return;
+            }
+
+            apps = candidateList.map((item, idx) => normalizeAppItem(item, idx));
+            saveApps();
+            resetAppForm();
+            renderAdminAppsList();
+            showToast(`Berhasil mengimpor ${apps.length} aplikasi dari JSON.`);
+          } catch (err) {
+            console.error('Gagal mengimpor JSON:', err);
+            showToast('File JSON rusak atau gagal diurai.');
+          } finally {
+            importJsonInputEl.value = '';
+          }
+        };
+        reader.onerror = () => {
+          showToast('Gagal membaca file JSON.');
+          importJsonInputEl.value = '';
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    if (resetDefaultBtn) {
+      resetDefaultBtn.addEventListener('click', () => {
+        openConfirm(
+          'Reset ke Daftar Bawaan?',
+          'Seluruh perubahan aplikasi akan dikembalikan ke daftar awal (SLIDESHOW, STORIES, INVOICE, COVER HERO).',
+          () => {
+            apps = DEFAULT_APPS.map((item, idx) => normalizeAppItem(item, idx));
+            saveApps();
+            resetAppForm();
+            renderAdminAppsList();
+            showToast('Daftar aplikasi dikembalikan ke setelan bawaan.');
+          }
+        );
+      });
+    }
+
+    if (confirmCancelBtn) {
+      confirmCancelBtn.addEventListener('click', closeConfirm);
+    }
+
+    if (confirmOkBtn) {
+      confirmOkBtn.addEventListener('click', () => {
+        const fn = pendingConfirmCallback;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+    }
+
+    window.addEventListener('scroll', updateParallaxDepth, { passive: true });
+    window.addEventListener('resize', updateParallaxDepth, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (currentView !== 'client') return;
+        const w = window.innerWidth || 1;
+        const h = window.innerHeight || 1;
+        pointerOffset.x = (e.clientX / w - 0.5) * 2;
+        pointerOffset.y = (e.clientY / h - 0.5) * 2;
+        updateParallaxDepth();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('keydown', (e) => {
+      if (confirmDialogEl && !confirmDialogEl.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeConfirm();
+        return;
+      }
+
+      if (usersModalEl && !usersModalEl.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeUsersModal();
+        return;
+      }
+
+      if (authModalEl && !authModalEl.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          closeAuthModal();
+          if (currentView !== 'admin') {
+            setViewMode('client');
+          }
+        }
+        return;
+      }
+
+      if (currentView !== 'client') return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        scrollToSection(activeSectionIndex + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        scrollToSection(activeSectionIndex - 1);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        loadApps();
+        updateAppsScriptBadge();
+        await ensureDefaultPasswordHash();
+        restoreUnlockedSessionState();
+        renderThemePicker();
+        if (isGoogleScriptHosted() || isSafeHttpUrl(getAppsScriptUrl())) {
+          await pullAppsFromScript(true);
+        }
+        const initialView = detectInitialViewFromUrl();
+        setViewMode(initialView);
+      } catch (err) {
+        console.error('Gagal menginisialisasi aplikasi:', err);
+        showToast('Terjadi kesalahan saat memuat halaman.');
+      }
+    });
+  </script>
+</body>
+</html>
