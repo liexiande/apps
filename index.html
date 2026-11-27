@@ -11,6 +11,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+  <script>
+    window.APP_SUITES_CONFIG = {
+      gasExecUrl: 'https://script.google.com/macros/s/AKfycbyC6RTgBO9_tS70rHVYj_8fC0kndFVBTtAMJzzs3hPZIgp-yDa0rOIViMoAo2nlvRcl/exec'
+    };
+  </script>
   <style>
     html {
       scroll-behavior: smooth;
@@ -609,8 +614,9 @@
     const APPS_SCRIPT_URL_STORAGE_KEY = 'liexiende_apps_script_url_v1';
     const DEFAULT_PASSCODE = 'lxd2026';
 
-    // Opsional: isi URL /exec Apps Script kamu di sini agar otomatis terhubung di subdomain/GitHub
-    const DEFAULT_APPS_SCRIPT_URL = (window.APP_SUITES_CONFIG && window.APP_SUITES_CONFIG.gasExecUrl) || '';
+    const DEFAULT_APPS_SCRIPT_URL =
+      (window.APP_SUITES_CONFIG && window.APP_SUITES_CONFIG.gasExecUrl) ||
+      'https://script.google.com/macros/s/AKfycbyC6RTgBO9_tS70rHVYj_8fC0kndFVBTtAMJzzs3hPZIgp-yDa0rOIViMoAo2nlvRcl/exec';
 
     const PARALLAX_THEMES = [
       {
